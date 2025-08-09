@@ -1,0 +1,10 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/resume/$resumeId")({
+	component: RouteComponent,
+});
+
+function RouteComponent() {
+	const { resumeId } = Route.useParams();
+	return <div>Hello "/resume/${resumeId}"!</div>;
+}
