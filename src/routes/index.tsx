@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+	component: Index,
 });
 
 function Index() {
-  return <div>Hello world</div>;
+	return <div>Hello world</div>;
 }
