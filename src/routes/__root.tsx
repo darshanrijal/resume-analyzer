@@ -7,7 +7,8 @@ import {
 	Outlet,
 	Scripts,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
+import { usePuterStore } from "~/lib/puter";
 import tw from "~/styles/globals.css?url";
 
 export const Route = createRootRoute({
@@ -54,6 +55,11 @@ function RootComponent() {
 }
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+	const { init } = usePuterStore();
+
+	useEffect(() => {
+		init();
+	}, [init]);
 	return (
 		<html lang="en">
 			<head>
@@ -61,6 +67,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 			</head>
 			<body>
 				{children}
+				<script src="https://js.puter.com/v2/"></script>
 				<Scripts />
 			</body>
 		</html>
