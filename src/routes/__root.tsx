@@ -29,6 +29,11 @@ export const Route = createRootRoute({
 				rel: "stylesheet",
 				href: tw,
 			},
+			{
+				rel: "shortcut icon",
+				type: "image/x-icon",
+				href: "/favicon.ico",
+			},
 		],
 	}),
 	component: RootComponent,

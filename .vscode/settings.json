@@ -13,6 +13,10 @@
 	"prettier.enable": false,
 	"files.readonlyInclude": {
 		"src/routeTree.gen.ts": true,
-		"src/router.tsx": true
+		"src/router.tsx": true,
+		"bun.lock": true
+	},
+	"files.associations": {
+		"*.css": "tailwindcss"
 	}
 }
