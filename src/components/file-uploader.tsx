@@ -50,7 +50,7 @@ export const FileUploader = ({ onFileSelect }: Props) => {
 			{/* label is interactive — OK to be clickable */}
 			<label
 				{...getRootProps()}
-				className="cursor-pointer block p-4"
+				className="block cursor-pointer p-4"
 				aria-label="Upload PDF"
 			>
 				{/* attach ref after spreading input props to avoid the TS error */}
@@ -63,12 +63,12 @@ export const FileUploader = ({ onFileSelect }: Props) => {
 								<img src="/images/pdf.png" alt="pdf" className="h-10 w-10" />
 								<div>
 									<p
-										className="text-sm font-medium text-gray-700 truncate max-w-xs"
+										className="max-w-xs truncate font-medium text-gray-700 text-sm"
 										title={selectedFile.name}
 									>
 										{selectedFile.name}
 									</p>
-									<p className="text-sm text-gray-500">
+									<p className="text-gray-500 text-sm">
 										{formatSize(selectedFile.size)}
 									</p>
 								</div>
@@ -85,14 +85,14 @@ export const FileUploader = ({ onFileSelect }: Props) => {
 						</div>
 					) : (
 						<div className="text-center">
-							<div className="justify-center mx-auto flex h-16 w-16 items-center mb-2">
+							<div className="mx-auto mb-2 flex h-16 w-16 items-center justify-center">
 								<img src="/icons/info.svg" alt="upload" className="h-20 w-20" />
 							</div>
-							<p className="text-lg text-gray-500">
+							<p className="text-gray-500 text-lg">
 								<span className="font-semibold">Click to upload</span> or drag
 								and drop
 							</p>
-							<p className="text-lg text-gray-500">PDF (MAX 20MB)</p>
+							<p className="text-gray-500 text-lg">PDF (MAX 20MB)</p>
 						</div>
 					)}
 				</div>

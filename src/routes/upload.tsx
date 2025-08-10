@@ -55,7 +55,7 @@ function Upload() {
 						<form
 							id="upload-form"
 							onSubmit={handleSubmit}
-							className="flex flex-col gap-4 mt-8"
+							className="mt-8 flex flex-col gap-4"
 						>
 							<div className="form-div">
 								<label htmlFor="company-name">Company name</label>

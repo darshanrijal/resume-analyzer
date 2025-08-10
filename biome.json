@@ -40,6 +40,20 @@
 			"linter": {
 				"enabled": false
 			}
+		},
+		{
+			"includes": ["src/**/*.{tsx,jsx}"],
+			"linter": {
+				"rules": {
+					"nursery": {
+						"useSortedClasses": {
+							"fix": "safe",
+							"level": "warn",
+							"options": {}
+						}
+					}
+				}
+			}
 		}
 	]
 }

@@ -37,7 +37,7 @@ function AuthPage() {
 	return (
 		<main className="flex items-center justify-center bg-gray-100">
 			<div className="gradeint-border shadow-lg">
-				<section className="flex flex-col gap-8 bg-white rounded-2xl p-10">
+				<section className="flex flex-col gap-8 rounded-2xl bg-white p-10">
 					<div className="flex flex-col items-center gap-2 text-center">
 						<h1>Welcome</h1>
 						<h2>Login to continue your job journey</h2>

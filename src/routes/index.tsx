@@ -20,8 +20,8 @@ function Index() {
 
 	if (isLoading) {
 		return (
-			<div className="flex min-h-screen justify-center items-center">
-				<div className="w-8 h-8 rounded-full border-4 border-t-blue-500 border-gray-300 animate-spin"></div>
+			<div className="flex min-h-screen items-center justify-center">
+				<div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500"></div>
 			</div>
 		);
 	}
