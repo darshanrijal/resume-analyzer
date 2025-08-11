@@ -6,8 +6,8 @@
 		"build": "bunx --bun vite build",
 		"start": "bun run dist/server/index.js",
 		"typecheck": "bunx --bun tsc --noEmit",
-		"format": "bunx --bun biome check --write .",
-		"lint": "bunx --bun biome check",
+		"format": "biome format --write .",
+		"lint": "biome lint",
 		"clean": "rm -rf .nitro .output .tanstack"
 	},
 	"devDependencies": {
@@ -38,5 +38,5 @@
 		"zod": "^4.0.16",
 		"zustand": "^5.0.7"
 	},
-	"packageManager": "bun@1.2.19"
+	"packageManager": "bun@1.2.20"
 }

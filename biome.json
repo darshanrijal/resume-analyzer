@@ -33,7 +33,11 @@
 	},
 	"overrides": [
 		{
-			"includes": ["src/routeTree.gen.ts", "src/router.tsx"],
+			"includes": [
+				"src/routeTree.gen.ts",
+				"src/router.tsx",
+				"public/pdf.worker.min.mjs"
+			],
 			"formatter": {
 				"enabled": false
 			},
