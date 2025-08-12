@@ -1,10 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { FileUploader } from "~/components/file-uploader";
 import { Navbar } from "~/components/navbar";
 import { prepareInstructions } from "~/constants";
 import { convertPdfToImage, type PdfConversionResult } from "~/lib/pdf";
 import { usePuterStore } from "~/lib/puter";
+import { getKey } from "~/lib/utils";
 import type { AIResponse, FSItem } from "~/types/puter";
 
 export const Route = createFileRoute("/upload")({
@@ -22,7 +23,7 @@ function Upload() {
 	const [file, setFile] = useState<File>();
 	const [statusText, setStatusText] = useState("");
 	const { fs, kv, ai } = usePuterStore();
-
+	const navigate = useNavigate();
 	const handleAnalyze = async ({
 		companyName,
 		jobDescription,
@@ -110,10 +111,8 @@ function Upload() {
 				feedback: "",
 			};
 
-			console.log("Data to store:", data);
-
 			// Step 5: Store initial data
-			const key = `resume:${uuid}`;
+			const key = getKey(uuid);
 			let setResult: boolean | undefined;
 			try {
 				setResult = await kv.set(key, JSON.stringify(data));
@@ -175,9 +174,7 @@ function Upload() {
 			}
 
 			setStatusText("Analysis Complete ✅");
-			console.log("data", data);
-
-			// Keep processing state for a moment to show success
+			navigate({ to: "/resume/$resumeId", params: { resumeId: data.id } });
 		} catch (err) {
 			console.error("Unexpected error in handleAnalyze:", err);
 			console.error(
