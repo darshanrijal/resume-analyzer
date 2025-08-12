@@ -9,11 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WipeRouteImport } from './routes/wipe'
 import { Route as UploadRouteImport } from './routes/upload'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResumeResumeIdRouteImport } from './routes/resume/$resumeId'
 
+const WipeRoute = WipeRouteImport.update({
+  id: '/wipe',
+  path: '/wipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UploadRoute = UploadRouteImport.update({
   id: '/upload',
   path: '/upload',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/upload': typeof UploadRoute
+  '/wipe': typeof WipeRoute
   '/resume/$resumeId': typeof ResumeResumeIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/upload': typeof UploadRoute
+  '/wipe': typeof WipeRoute
   '/resume/$resumeId': typeof ResumeResumeIdRoute
 }
 export interface FileRoutesById {
@@ -52,25 +60,34 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/upload': typeof UploadRoute
+  '/wipe': typeof WipeRoute
   '/resume/$resumeId': typeof ResumeResumeIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/upload' | '/resume/$resumeId'
+  fullPaths: '/' | '/auth' | '/upload' | '/wipe' | '/resume/$resumeId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/upload' | '/resume/$resumeId'
-  id: '__root__' | '/' | '/auth' | '/upload' | '/resume/$resumeId'
+  to: '/' | '/auth' | '/upload' | '/wipe' | '/resume/$resumeId'
+  id: '__root__' | '/' | '/auth' | '/upload' | '/wipe' | '/resume/$resumeId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   UploadRoute: typeof UploadRoute
+  WipeRoute: typeof WipeRoute
   ResumeResumeIdRoute: typeof ResumeResumeIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/wipe': {
+      id: '/wipe'
+      path: '/wipe'
+      fullPath: '/wipe'
+      preLoaderRoute: typeof WipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/upload': {
       id: '/upload'
       path: '/upload'
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   UploadRoute: UploadRoute,
+  WipeRoute: WipeRoute,
   ResumeResumeIdRoute: ResumeResumeIdRoute,
 }
 export const routeTree = rootRouteImport

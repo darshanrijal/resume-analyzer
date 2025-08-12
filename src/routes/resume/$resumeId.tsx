@@ -46,7 +46,7 @@ function RouteComponent() {
 			const resume = await kv.get(getKey(resumeId));
 
 			if (!resume) {
-				return;
+				return navigate({ to: "/" });
 			}
 
 			const data: Resume = JSON.parse(resume);
@@ -54,7 +54,7 @@ function RouteComponent() {
 			const resumeBlob = await fs.read(data.resumePath);
 
 			if (!resumeBlob) {
-				return;
+				return navigate({ to: "/" });
 			}
 
 			const pdfBlob = new Blob([resumeBlob], { type: "application/pdf" });
@@ -64,7 +64,7 @@ function RouteComponent() {
 
 			const imageBlob = await fs.read(data.imagePath);
 			if (!imageBlob) {
-				return;
+				return navigate({ to: "/" });
 			}
 
 			const imageUrl = URL.createObjectURL(imageBlob);
@@ -74,7 +74,7 @@ function RouteComponent() {
 		};
 
 		loadResume();
-	}, [resumeId, fs.read, kv.get]);
+	}, [resumeId, fs.read, kv.get, navigate]);
 
 	return (
 		<main className="!pt-0">

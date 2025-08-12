@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-	const { auth, isLoading } = usePuterStore();
+	const { auth, isLoading, fs } = usePuterStore();
 	const navigate = useNavigate();
 	useEffect(() => {
 		if (!isLoading && !auth.isAuthenticated) {
