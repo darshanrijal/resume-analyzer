@@ -71,11 +71,10 @@ function RouteComponent() {
 			setImageUrl(imageUrl);
 
 			setFeedback(data.feedback);
-			console.log({ resumeUrl, imageUrl, feedback });
 		};
 
 		loadResume();
-	}, [resumeId, fs.read, kv.get, feedback]);
+	}, [resumeId, fs.read, kv.get]);
 
 	return (
 		<main className="!pt-0">
